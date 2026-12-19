@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{The balanced maximizer for a minimum-gap\\permutation recurrence}
+\author{Boyuan Ji\\\textit{Undergraduate, China Agricultural University}}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the balanced-maximizer conjecture left open in the discussion of MathOverflow question 491202. If $x_0=0$, $x_1=1$, and
+$x_i=\max_{1\le k\le\lfloor(i+1)/2\rfloor}\{k+x_{k-1}+x_{i-k}\}$,
+then $k=\lceil i/2\rceil$ is always a maximizing index. More strongly, $x_i=B(i)$, where $B(i)$ is the total number of ones in the binary expansions of $0,1,\ldots,i$. The proof is an elementary strong induction based on parity recurrences for $B$.
+\end{abstract}
+
+\section{Introduction}
+
+MathOverflow question 491202, \emph{Optimal permutation for maximizing sum of minimum absolute differences}, concerns a permutation optimization problem. Its discussion introduces the recurrence
+\begin{equation}
+x_0=0,\qquad x_1=1,\qquad
+x_i=\max_{1\le k\le\lfloor(i+1)/2\rfloor}
+\{k+x_{k-1}+x_{i-k}\}\quad(i\ge2),
+\label{eq:recurrence}
+\end{equation}
+and leaves open whether the maximum is always attained at
+\[
+k=\left\lfloor\frac{i+1}{2}\right\rfloor
+=\left\lceil\frac{i}{2}\right\rceil.
+\]
+We answer this affirmatively and determine the full sequence.
+
+Let $s_2(r)$ denote the binary digit sum of $r$, and define
+\[
+B(n)=\sum_{r=0}^{n}s_2(r)\quad(n\ge0),\qquad B(-1)=0.
+\]
+Our main result is as follows.
+
+\begin{theorem}\label{thm:main}
+For every $i\ge0$, $x_i=B(i)$. For every $i\ge2$, the balanced index $k=\lceil i/2\rceil$ is a maximizer in \eqref{eq:recurrence}, although other indices may tie with it.
+\end{theorem}
+
+The reduction from the original permutation problem to \eqref{eq:recurrence} is quoted from the source discussion and is not independently re-derived here.
+
+\section{Parity formulas}
+
+\begin{lemma}\label{lem:B}
+For every $m\ge0$,
+\begin{align}
+B(2m)&=B(m)+B(m-1)+m,\label{eq:Beven}\\
+B(2m+1)&=2B(m)+m+1.\label{eq:Bodd}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Appending a binary digit gives $s_2(2q)=s_2(q)$ and $s_2(2q+1)=s_2(q)+1$. Pairing $2q$ and $2q+1$ therefore yields
+\[
+B(2m+1)=\sum_{q=0}^{m}(2s_2(q)+1)=2B(m)+m+1.
+\]
+Removing the last term and using $B(m)=B(m-1)+s_2(m)$ gives \eqref{eq:Beven}.
+\end{proof}
+
+Define the symmetric binary defect
+\[
+D(a,b)=B(a+b+1)-B(a)-B(b)\qquad(a,b\ge0),
+\]
+and extend it by $D(-1,t)=D(t,-1)=0$. Direct substitution of Lemma \ref{lem:B} proves the following identities.
+
+\begin{lemma}\label{lem:D}
+For all $u,v\ge0$,
+\begin{align}
+D(2u,2v)&=D(u-1,v)+D(u,v-1)+1,\label{eq:Dee}\\
+D(2u,2v+1)&=D(u,v)+D(u-1,v),\label{eq:Deo}\\
+D(2u+1,2v+1)&=2D(u,v).\label{eq:Doo}
+\end{align}
+By symmetry, $D(2u+1,2v)=D(v,u)+D(v-1,u)$.
+\end{lemma}
+
+For example, the even--even identity follows from
+\[
+\begin{aligned}
+D(2u,2v)
+={}&2B(u+v)+u+v+1\\
+&-(B(u)+B(u-1)+u)-(B(v)+B(v-1)+v),
+\end{aligned}
+\]
+and the other two calculations are equally immediate.
+
+\section{The key inequality}
+
+\begin{theorem}\label{thm:key}
+For all integers $a,b\ge0$,
+\begin{equation}
+D(a,b)\ge\min(a,b)+1.
+\label{eq:key}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By symmetry, assume $a\le b$. We use strong induction on $a+b$. If $a=0$, then
+\[
+D(0,b)=B(b+1)-B(b)=s_2(b+1)\ge1.
+\]
+Now let $a\ge1$ and assume the inequality for all smaller coordinate sums. There are four cases.
+
+If $a=2u$ and $b=2v$, then $1\le u\le v$. Identity \eqref{eq:Dee} and induction give
+\[
+D(2u,2v)=D(u-1,v)+D(u,v-1)+1\ge u+u+1=2u+1.
+\]
+The second term is at least $u$ both when $u<v$ and when $u=v$.
+
+If $a=2u$ and $b=2v+1$, then $1\le u\le v$, and \eqref{eq:Deo} gives
+\[
+D(2u,2v+1)=D(u,v)+D(u-1,v)\ge(u+1)+u=2u+1.
+\]
+
+If $a=2u+1$ and $b=2v$, then $u<v$. Symmetry and \eqref{eq:Deo} give
+\[
+D(2u+1,2v)=D(v,u)+D(v-1,u)
+\ge(u+1)+(u+1)=2u+2.
+\]
+
+Finally, if $a=2u+1$ and $b=2v+1$, then $0\le u\le v$. The base case or induction gives $D(u,v)\ge u+1$, so \eqref{eq:Doo} yields
+\[
+D(2u+1,2v+1)=2D(u,v)\ge2u+2.
+\]
+In each case the right side is $a+1=\min(a,b)+1$.
+\end{proof}
+
+\section{Proof of the main theorem}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+The values $x_0=B(0)$ and $x_1=B(1)$ agree. Fix $i\ge2$ and assume $x_j=B(j)$ for all $j<i$. For a candidate $k$, set $a=k-1$ and $b=i-k$. Then $a+b+1=i$ and $a\le b$. Theorem \ref{thm:key} therefore gives
+\[
+k+x_{k-1}+x_{i-k}
+=k+B(k-1)+B(i-k)\le B(i).
+\]
+Thus no candidate exceeds $B(i)$.
+
+If $i=2m$, the balanced index is $k=m$, and \eqref{eq:Beven} shows that its candidate equals
+\[
+m+B(m-1)+B(m)=B(2m).
+\]
+If $i=2m+1$, the balanced index is $k=m+1$, and \eqref{eq:Bodd} shows that its candidate equals
+\[
+m+1+B(m)+B(m)=B(2m+1).
+\]
+Hence the balanced index is a maximizer and $x_i=B(i)$.
+\end{proof}
+
+For example, at $i=4$, both $k=1$ and $k=2$ give the maximum $5$, so uniqueness is not claimed.
+
+\section{Consequence for the source discussion}
+
+The source discussion uses $S_n=x_{n-2}+n-1$. Under that reduction, Theorem \ref{thm:main} gives
+\[
+\boxed{S_n=B(n-2)+n-1\qquad(n\ge2).}
+\]
+Thus $S_n$ is the $(n-1)$-st term of OEIS A330038. Its values for $2\le n\le12$ are
+\[
+1,3,5,8,10,13,16,20,22,25,28.
+\]
+The accompanying dependency-free verifier checks the recurrence, all parity identities, the key inequality, and this formula against exhaustive permutation enumeration through $n=9$.
+
+\section*{Source and scope}
+
+The source is Wu Guiping, \emph{Optimal permutation for maximizing sum of minimum absolute differences}, MathOverflow question 491202 (April 2025), including its comments:
+\url{https://mathoverflow.net/questions/491202/}.
+The related sequence is \url{https://oeis.org/A330038}.
+This note proves the recurrence conjecture stated in that discussion; it does not claim a new independent derivation of the permutation-to-recurrence reduction or establish publication priority.
+
+\end{document}
